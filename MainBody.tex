@@ -1,0 +1,73 @@
+% 文件名：MainBody.tex
+% 文件描述：课堂论文LaTeX模板
+% 修改日期：2025年5月8日
+
+% 加载课堂论文文档类
+\documentclass{./Template/coursepaper}
+
+% Mac系统字体配置 - 使用精确的字体名称和脚本参数
+\setCJKmainfont[Script=CJK]{Songti SC}
+\setCJKsansfont[Script=CJK]{Heiti SC}
+
+% 定义缺失的中文字体命令
+\newcommand{\songti}{\CJKfamily{rm}}
+\newcommand{\heiti}{\CJKfamily{sf}}
+\providecommand{\zihao}[1]{\fontsize{#1pt}{1.2\dimexpr#1pt}\selectfont}
+
+% 加载其他需要的包
+\usepackage{lipsum}
+\usepackage[sort&compress]{gbt7714}
+\usepackage{natbib}
+\usepackage{hyperref}
+\hypersetup{
+  colorlinks=true,
+  linkcolor=black,
+  filecolor=black,      
+  urlcolor=black,
+  citecolor=black,
+}
+
+\begin{document}
+
+% 设置文档信息
+\title{线性代数课程论文标题}
+\coursename{线性代数}
+\instructor{王教授}
+\department{数学科学学院}
+\author{张三}
+\studentid{202500000000}
+\submitdate{2025年5月8日}
+\keywords{线性代数；矩阵；特征值}
+\ENGkeywords{Linear Algebra; Matrix; Eigenvalue}
+
+% 生成封面
+\maketitle
+
+% 设置页眉页脚
+\makefancyhdr
+
+% 设置论文正文前的页码、页眉等
+\frontmatter\pagenumbering{Roman}\pagestyle{fancy}
+
+% 引入中英文摘要
+\input{Chapters/Abstract}
+
+% 自动生成目录
+\maketoc
+
+% 设置论文正文部分的页码、页眉等
+\mainmatter\pagenumbering{arabic}\pagestyle{fancy}
+
+% 引入各章节内容
+\input{Chapters/Introduction}
+\input{Chapters/RelatedWork}
+\input{Chapters/Methods}
+\input{Chapters/Experiments}
+\input{Chapters/Conclusion}
+
+% 参考文献
+% \begin{reference}
+% \bibliography{ReferenceBase}
+% \end{reference}
+
+\end{document}
